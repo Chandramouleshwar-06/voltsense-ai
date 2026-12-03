@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0d0b">
+  <title>Sign in · VoltSense Pro</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151b17'/%3E%3Cpath d='M18.2 4.8 8 18h6.4l-1 9.2L24 13.6h-6.6z' fill='%23ffb36b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/v1/circuit.css">
+</head>
+<body>
+<header class="top scrolled">
+  <div class="top-in">
+    <a class="logo" href="/v1" aria-label="VoltSense home"><span class="logo-chip"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z"/></svg></span><span>VOLTSENSE<small>ENERGY INTELLIGENCE</small></span></a>
+    <div class="top-act" style="margin-left:auto"><a class="btn btn-line btn-sm" href="/v1">← Back to site</a></div>
+  </div>
+</header>
+
+<main class="login">
+  <section>
+    <div class="silk">J2 · <b>Pro access</b></div>
+    <h1 style="margin-top:16px">Power up the <em>Pro workspace.</em></h1>
+    <p class="lede">Sign in to plug your own meter data into the forecasting board: upload readings, run the models and keep a history of every analysis.</p>
+    <div class="perks">
+      <div><span class="led green on"></span>Pop-out analysis bench for CSV uploads</div>
+      <div><span class="led green on"></span>24-hour LSTM forecast and unusual-day screen</div>
+      <div><span class="led green on"></span>Library of real, held-out meter datasets</div>
+      <div><span class="led green on"></span>Patterns, peaks, heatmaps and bill estimates</div>
+    </div>
+  </section>
+
+  <form class="pcb key" id="keyForm" novalidate>
+    <span class="ring"></span><span class="holes"><i></i><i></i><i></i><i></i></span>
+    <div class="key-head"><div><div class="silk">SW1 · key reader</div><h2 style="margin-top:6px">Sign in</h2></div><span class="led amber on blink" id="keyLed"></span></div>
+    <label class="lbl-in" for="email">Email</label>
+    <input class="inp" id="email" type="email" autocomplete="username" required placeholder="you@company.com">
+    <label class="lbl-in" for="password">Password</label>
+    <input class="inp" id="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+    <div class="err-msg" id="err" role="alert"></div>
+    <button class="btn btn-gold btn-lg" id="go" type="submit">Insert key<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="demo-creds" id="creds" hidden><span>Demo account<br><b id="cEmail"></b> · <b id="cPass"></b></span><button class="btn btn-line btn-sm" type="button" id="fill">Use demo</button></div>
+    <div class="key-status"><span class="silk" id="keyText">Awaiting key</span><div class="seg amber" id="keySeg"></div></div>
+  </form>
+</main>
+
+<script src="/assets/v1/core.js"></script>
+<script>
+(() => {
+  const { $, seg, sleep, RM } = VS;
+  const form = $('#keyForm'), err = $('#err'), led = $('#keyLed'), text = $('#keyText');
+  const next = (() => { const n = new URLSearchParams(location.search).get('next') || '/v1/app'; return /^\/v1\/(app|demo)(\?|$)/.test(n) ? n : '/v1/app'; })();
+  seg($('#keySeg'), '----', { boot: false });
+  fetch('/api/auth/demo-account').then(r => r.ok ? r.json() : null).then(c => {
+    if (!c) return;
+    $('#cEmail').textContent = c.email; $('#cPass').textContent = c.password; $('#creds').hidden = false;
+    $('#fill').onclick = () => { $('#email').value = c.email; $('#password').value = c.password; $('#go').focus(); };
+  });
+  $('#email').focus();
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.textContent = '';
+    const email = $('#email').value.trim(), password = $('#password').value;
+    if (!email || !password) { err.textContent = 'Enter your email and password.'; return; }
+    form.classList.remove('denied', 'granted'); form.classList.add('checking');
+    $('#go').classList.add('busy'); text.textContent = 'Reading key…'; seg($('#keySeg'), '8888');
+    try {
+      const [r] = await Promise.all([fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) }), sleep(RM ? 0 : 900)]);
+      const d = await r.json().catch(() => ({}));
+      form.classList.remove('checking');
+      if (!r.ok) throw new Error(d.detail || 'Sign-in failed.');
+      form.classList.add('granted'); led.className = 'led green on'; text.textContent = 'Access granted · ' + d.plan.toUpperCase();
+      seg($('#keySeg'), 'PASS');
+      await sleep(RM ? 0 : 900);
+      location.href = next;
+    } catch (ex) {
+      form.classList.remove('checking'); void form.offsetWidth; form.classList.add('denied');
+      led.className = 'led red on'; text.textContent = 'Access denied'; seg($('#keySeg'), ' Err');
+      err.textContent = ex.message;
+      $('#go').classList.remove('busy');
+    }
+  });
+})();
+</script>
+</body>
+</html>

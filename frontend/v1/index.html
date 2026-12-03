@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0d0b">
+  <meta name="description" content="VoltSense AI wires your electricity meter data into a neural network: 24-hour forecasts, unusual-day detection and bill estimates.">
+  <title>VoltSense AI — Plug in your meter. Read tomorrow.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151b17'/%3E%3Cpath d='M18.2 4.8 8 18h6.4l-1 9.2L24 13.6h-6.6z' fill='%23ffb36b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/v1/circuit.css">
+  <noscript><style>[data-power]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#path">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="logo" href="#hero" aria-label="VoltSense home"><span class="logo-chip"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z"/></svg></span><span>VOLTSENSE<small>ENERGY INTELLIGENCE</small></span></a>
+    <nav class="top-nav" id="topNav" aria-label="Primary">
+      <a href="#path">Signal path</a><a href="#bench">Bench test</a><a href="#parts">Product</a><a href="#plans">Plans</a><a href="#datasheet">Datasheet</a>
+    </nav>
+    <div class="top-act">
+      <a class="btn btn-line btn-sm" href="/v1/login">Sign in</a>
+      <a class="btn btn-gold btn-sm" href="/v1/login?next=/v1/app">Get Pro</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- The bus: page-wide power rail. Scrolling sends current down it; each via powers a section. -->
+<nav class="bus" id="bus" aria-label="Sections">
+  <span class="bus-line"></span><span class="bus-fill" id="busFill"></span>
+  <a href="#hero"><i></i>J1 · Power</a>
+  <a href="#path"><i></i>U1 · Signal path</a>
+  <a href="#bench"><i></i>U2 · Bench test</a>
+  <a href="#parts"><i></i>U3 · Product</a>
+  <a href="#plans"><i></i>J2 · Plans</a>
+  <a href="#datasheet"><i></i>DS · Datasheet</a>
+</nav>
+
+<main class="page">
+  <!-- J1 · HERO -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="silk">REV 2.0 · <b>LSTM forecaster</b> · <b>autoencoder screen</b></div>
+        <h1>Plug in your meter. <em>Read tomorrow.</em></h1>
+        <p class="lede">VoltSense routes raw electricity readings through a neural network that forecasts your next <b>24 hours</b>, flags <b>unusual days</b> and prices them in rupees. It is trained and tested on <b id="heroHours">34,190</b> real hours of household data.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold btn-lg" href="/v1/login?next=/v1/app">Power on the workspace<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-line btn-lg" href="#path">Trace the signal</a>
+        </div>
+        <button class="pwr" id="pwrBtn" aria-pressed="false" title="Toggle board power"><span class="toggle"></span><span class="silk" id="pwrLabel">SW1 · power off</span></button>
+      </div>
+      <div class="board" id="board" aria-label="Animated circuit: meter readings flow into the VoltSense forecasting chip">
+        <div class="outs">
+          <div class="out" style="top:28.6%"><span class="silk">OUT1 · % lower error</span><div class="seg green" id="o1"></div></div>
+          <div class="out" style="top:50%"><span class="silk">OUT2 · mean error kWh/h</span><div class="seg amber" id="o2"></div></div>
+          <div class="out" style="top:71.4%"><span class="silk">OUT3 · unseen test windows</span><div class="seg" id="o3"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">CURRENT FLOWS ↓</div>
+  </section>
+
+  <!-- U1 · SIGNAL PATH -->
+  <section class="sec" id="path" data-power>
+    <div class="wrap">
+      <div class="sec-head"><div class="des">U1<span class="led green on"></span></div><h2>The signal path</h2>
+        <p>Every analysis takes the same route through the board, using the saved PyTorch checkpoints. Watch a packet of readings make the trip.</p></div>
+      <div class="pcb schem"><span class="holes"><i></i><i></i><i></i><i></i></span><div id="schem"></div></div>
+      <div class="steps">
+        <div class="step"><span class="silk">J1 · input</span><h4>Ingest</h4><p>CSV of hourly kWh, or minute-level kW straight from a meter export. Up to 10 MB.</p></div>
+        <div class="step"><span class="silk">F1 · filter</span><h4>Resample</h4><p>Integrated to hourly energy. Short gaps filled, long gaps reported, never hidden.</p></div>
+        <div class="step"><span class="silk">U2 · LSTM</span><h4>Forecast</h4><p>Two recurrent layers read the last 48 hours and predict the next 24.</p></div>
+        <div class="step"><span class="silk">U3 · AE</span><h4>Screen</h4><p>An autoencoder rebuilds each day; days it can't rebuild well are flagged.</p></div>
+        <div class="step"><span class="silk">D1–D3 · out</span><h4>Explain</h4><p>Forecast, unusual days and a bill estimate, in plain language.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- U2 · BENCH TEST -->
+  <section class="sec" id="bench" data-power>
+    <div class="wrap">
+      <div class="sec-head"><div class="des">U2<span class="led green on"></span></div><h2>Bench-tested, not claimed</h2>
+        <p>Trained on one real household with a strict chronological split: the model is graded only on months it never saw.</p></div>
+      <div class="grid2">
+        <div class="pcb"><span class="holes"><i></i><i></i><i></i><i></i></span>
+          <div class="panel-h"><div><span class="silk">M1 · forecast error</span><h3>Lower is better</h3><p>Mean absolute error on <span id="benchWin">5,118</span> unseen 24-hour windows, kWh per hour.</p></div></div>
+          <div id="meters"></div>
+          <p class="fine" id="benchNote"></p>
+        </div>
+        <div class="pcb"><span class="holes"><i></i><i></i><i></i><i></i></span>
+          <div class="panel-h"><div><span class="silk">M2 · training trace</span><h3>How the LSTM learned</h3><p>Loss per epoch. Training stops when validation loss stops improving.</p></div></div>
+          <div class="legend"><span><i class="sw"></i>Training loss</span><span><i class="sw s2"></i>Validation loss</span></div>
+          <div class="scope"><div class="chart" id="loss"></div></div>
+        </div>
+      </div>
+      <div class="spec-row">
+        <div class="pcb spec" data-power style="--d:0s"><span class="silk">Lookback</span><div class="seg amber" id="sp1"></div><p>hours of history per forecast</p></div>
+        <div class="pcb spec" data-power style="--d:.08s"><span class="silk">Horizon</span><div class="seg amber" id="sp2"></div><p>hours predicted ahead</p></div>
+        <div class="pcb spec" data-power style="--d:.16s"><span class="silk">RMSE</span><div class="seg amber" id="sp3"></div><p>kWh per hour on the test set</p></div>
+        <div class="pcb spec" data-power style="--d:.24s"><span class="silk">Training hours</span><div class="seg amber" id="sp4"></div><p>real readings, UCI dataset</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- U3 · PRODUCT -->
+  <section class="sec" id="parts" data-power>
+    <div class="wrap">
+      <div class="sec-head"><div class="des">U3<span class="led green on"></span></div><h2>What's on the board</h2>
+        <p>Four components, one workspace. Pro members get all of them on their own data.</p></div>
+      <div class="parts" id="partsGrid">
+        <article class="chip part" data-power style="--d:0s"><span class="ref">U5 · FORECAST</span><span class="notch"></span>
+          <div class="part-top"><span class="part-ico"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-9M15 6h5v5"/></svg></span></div>
+          <h3>24-hour forecast</h3><p>Hour-by-hour consumption for tomorrow, compared with your own typical day so surprises stand out.</p>
+          <div class="chip-foot"><span class="silk">LSTM · 48→24</span><span class="led green on"></span></div></article>
+        <article class="chip part" data-power style="--d:.1s"><span class="ref">U6 · SCREEN</span><span class="notch"></span>
+          <div class="part-top"><span class="part-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/></svg></span></div>
+          <h3>Unusual-day screen</h3><p>Every full day is scored. Days whose shape breaks your usual routine rise above the threshold.</p>
+          <div class="chip-foot"><span class="silk">AE · 24h window</span><span class="led amber on blink"></span></div></article>
+        <article class="chip part" data-power style="--d:.2s"><span class="ref">U7 · TARIFF</span><span class="notch"></span>
+          <div class="part-top"><span class="part-ico"><svg viewBox="0 0 24 24"><path d="M7 5h10M7 10h10M13 19 7 10h3a4 4 0 0 0 0-5"/></svg></span></div>
+          <h3>Bill estimate</h3><p>Set your rate and see what tomorrow costs, and what a 10% cut in evening use would save each month.</p>
+          <div class="chip-foot"><span class="silk">₹ · flat rate</span><span class="led green on"></span></div></article>
+        <article class="chip part" data-power style="--d:.3s"><span class="ref">U8 · DATASHEET</span><span class="notch"></span>
+          <div class="part-top"><span class="part-ico"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/></svg></span></div>
+          <h3>Open datasheet</h3><p>Training data, accuracy, limits and thresholds are published. No black box, no inflated claims.</p>
+          <div class="chip-foot"><span class="silk">CC BY 4.0 data</span><span class="led blue on"></span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- J2 · PLANS -->
+  <section class="sec" id="plans" data-power>
+    <div class="wrap">
+      <div class="sec-head"><div class="des">J2<span class="led green on"></span></div><h2>Pick your power level</h2>
+        <p>Visitors can read everything about the product. Pro members plug in their own meter data.</p></div>
+      <div class="plans">
+        <article class="pcb plan free"><span class="holes"><i></i><i></i><i></i><i></i></span>
+          <div class="head"><h3>Visitor</h3><span class="silk">Unpowered</span></div>
+          <div class="price"><b>₹0</b><span>forever</span></div>
+          <ul>
+            <li><span class="led"></span>This site and the full model datasheet</li>
+            <li><span class="led"></span>Published benchmark and training trace</li>
+            <li><span class="led"></span>Free sample CSV to inspect</li>
+            <li><span class="led"></span><s>Upload your own readings</s></li>
+            <li><span class="led"></span><s>Forecasts, screening and history</s></li>
+          </ul>
+          <a class="btn btn-line" href="/api/sample">Download the sample CSV</a>
+        </article>
+        <article class="pcb plan pro"><span class="ring"></span><span class="holes"><i></i><i></i><i></i><i></i></span>
+          <div class="head"><h3>Pro</h3><span class="tagline"><span class="led green on"></span>Live</span></div>
+          <div class="price"><b>₹499</b><span>per month · per meter</span></div>
+          <ul>
+            <li><span class="led green on"></span>Analysis workspace with your own CSV uploads</li>
+            <li><span class="led green on"></span>24-hour LSTM forecasts and peak-hour alerts</li>
+            <li><span class="led green on"></span>Daily unusual-usage screen with explanations</li>
+            <li><span class="led green on"></span>Usage patterns, heatmaps and bill estimates</li>
+            <li><span class="led green on"></span>Real dataset library and analysis history</li>
+          </ul>
+          <a class="btn btn-gold" href="/v1/login?next=/v1/app">Sign in to the Pro demo<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="fine">Demonstration pricing. Billing is not connected yet.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DS · DATASHEET -->
+  <section class="sec" id="datasheet" data-power>
+    <div class="wrap">
+      <div class="sec-head"><div class="des">DS<span class="led green on"></span></div><h2>Datasheet</h2>
+        <p>Characteristics of the model, measured, with the conditions that apply.</p></div>
+      <div class="pcb" style="padding:0;overflow:hidden">
+        <table class="ds"><thead><tr><th>Parameter</th><th>Value</th><th>Conditions / notes</th></tr></thead><tbody id="dsBody">
+          <tr><td>Training data</td><td>UCI #235</td><td>One household, Sceaux, France, Dec 2006 – Nov 2010. CC BY 4.0.</td></tr>
+        </tbody></table>
+      </div>
+      <div class="notes">
+        <details><summary><span class="silk">AN-01</span>Will it work for my home?</summary><div class="body"><p>It may. The model learned one French household, so accuracy on other homes is not established. Upload your own readings and compare the forecast with what actually happens.</p></div></details>
+        <details><summary><span class="silk">AN-02</span>What counts as an unusual day?</summary><div class="body"><p>A full day whose 24-hour shape the autoencoder cannot rebuild well: its error is above the 99th percentile of validation days. It is a prompt to look closer, not proof of a fault, theft or unsafe condition.</p></div></details>
+        <details><summary><span class="silk">AN-03</span>Is the bill exact?</summary><div class="body"><p>No. It applies one flat rate you choose and ignores slabs, taxes and fixed charges. Treat it as a guide.</p></div></details>
+        <details><summary><span class="silk">AN-04</span>What happens to uploaded data?</summary><div class="body"><p>A summary and the results are stored so they appear in your workspace history. Electricity readings can reveal when people are home: only upload data you are entitled to process.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span class="fid" style="right:28px;top:-7px"></span>
+    <div class="wrap foot-in">
+      <div><a class="logo" href="#hero"><span class="logo-chip"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z"/></svg></span><span>VOLTSENSE<small>ENERGY INTELLIGENCE</small></span></a>
+        <p>Neural forecasting for electricity meters, with the datasheet published.</p><div class="barcode" aria-hidden="true"></div></div>
+      <div><h5>Board</h5><a href="#path">Signal path</a><a href="#bench">Bench test</a><a href="#plans">Plans</a><a href="#datasheet">Datasheet</a></div>
+      <div><h5>Access</h5><a href="/v1/login">Sign in</a><a href="/v1/app">Workspace</a><a href="/docs">API reference</a><a href="/admin">Admin console</a></div>
+    </div>
+    <div class="wrap"><p class="fine" style="margin-top:30px" id="status">REV 2.0 · © 2026 VoltSense AI · Checking model status…</p></div>
+  </footer>
+</main>
+
+<script src="/assets/v1/core.js"></script>
+<script src="/assets/v1/landing.js"></script>
+</body>
+</html>

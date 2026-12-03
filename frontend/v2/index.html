@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0d0b">
+  <meta name="description" content="VoltSense AI forecasts tomorrow's electricity use from your meter readings and spots unusual days.">
+  <title>VoltSense AI — Plug in your meter. Read tomorrow.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151b17'/%3E%3Cpath d='M18.2 4.8 8 18h6.4l-1 9.2L24 13.6h-6.6z' fill='%23ffb36b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/v2/ui.css">
+  <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="logo" href="#"><span class="logo-chip"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z"/></svg></span>VOLTSENSE</a>
+    <nav class="nav"><a href="#how">How it works</a><a href="#proof">Results</a><a href="#pricing">Pricing</a></nav>
+    <div class="top-act"><a class="btn btn-line btn-sm" href="/v2/login">Sign in</a><a class="btn btn-gold btn-sm" href="/v2/login?next=/v2/app">Try the demo</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">AI energy forecasting</span>
+        <h1>Plug in your meter. <em>Read tomorrow.</em></h1>
+        <p class="lead">VoltSense learns your home's daily rhythm from its meter readings, then predicts tomorrow's electricity use and points out the days that look unusual.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold btn-xl" href="/v2/login?next=/v2/app">Try the demo<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-line btn-xl" href="#how">How it works</a>
+        </div>
+        <button class="switch" id="pwr" aria-pressed="false"><span class="toggle"></span><span id="pwrTxt">Power off</span></button>
+      </div>
+      <div class="board" id="board">
+        <div class="readout"><span>% more accurate than<br>"same as yesterday"</span><div class="seg green" id="heroSeg"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap center">
+      <span class="kicker rv">How it works</span>
+      <h2 class="rv">Three steps. No hardware.</h2>
+      <p class="lead rv">Everything runs on the readings your electricity meter already records.</p>
+      <div class="steps" id="steps">
+        <svg viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true"><path class="tr" d="M0 4H1000" vector-effect="non-scaling-stroke"/><path class="cur" d="M0 4H1000" vector-effect="non-scaling-stroke"/></svg>
+        <div class="step rv" style="--d:0s"><div class="step-ico"><b>1</b><svg viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></div><h3>Upload</h3><p>Drop in a CSV of your meter readings. Hourly or minute-level both work.</p></div>
+        <div class="step rv" style="--d:.15s"><div class="step-ico"><b>2</b><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><h3>The AI learns</h3><p>A neural network reads the last two days and learns your daily rhythm.</p></div>
+        <div class="step rv" style="--d:.3s"><div class="step-ico"><b>3</b><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-9M15 6h5v5"/></svg></div><h3>See tomorrow</h3><p>Get tomorrow's hour-by-hour forecast, its cost, and any unusual days.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="proof">
+    <div class="wrap proof">
+      <div class="bigstat rv">
+        <span class="kicker">Tested on real data</span>
+        <div><div class="seg green" id="bigSeg"></div></div>
+        <p><b>% lower</b> forecast error than simply assuming tomorrow will look like today, measured on <b id="testWin">5,118</b> days the model never saw.</p>
+      </div>
+      <div class="card rv" style="--d:.15s">
+        <h3>Average error per hour</h3>
+        <p class="small" style="margin-bottom:24px">kWh, lower is better</p>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing">
+    <div class="wrap center">
+      <span class="kicker rv">Pricing</span>
+      <h2 class="rv">Start free. Go Pro for your data.</h2>
+      <div class="plans" style="text-align:left">
+        <div class="card plan free rv">
+          <h3>Visitor</h3><div class="price">₹0</div>
+          <ul><li><span class="led"></span>Read about the product</li><li><span class="led"></span>See the published accuracy</li><li><span class="led"></span>Download a sample file</li></ul>
+          <a class="btn btn-line" href="/api/sample">Get the sample CSV</a>
+        </div>
+        <div class="card plan pro glow rv" style="--d:.12s">
+          <h3>Pro</h3><div class="price">₹499<small>/ month</small></div>
+          <ul><li><span class="led on"></span>Upload your own readings</li><li><span class="led on"></span>Tomorrow's forecast and cost</li><li><span class="led on"></span>Unusual-day alerts</li><li><span class="led on"></span>"Beat the AI" demo game</li></ul>
+          <a class="btn btn-gold" href="/v2/login?next=/v2/app">Sign in to Pro<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="small">Demonstration pricing; billing is not connected.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><span>© 2026 VoltSense AI · Model trained on the UCI household dataset (CC BY 4.0)</span>
+    <span><a href="/v1">Original circuit design</a> · <a href="/docs">API</a> · <a href="/admin">Admin</a></span></div>
+</footer>
+
+<script src="/assets/v2/core.js"></script>
+<script>
+(() => {
+  const { $, $$, RM, N, seg, sleep } = VS;
+  addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 20), { passive: true });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); e.target.dispatchEvent(new Event('shown')); } }), { threshold: .2 });
+  $$('.rv').forEach(el => io.observe(el));
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $('#steps').classList.add('on'); o.disconnect(); } }, { threshold: .4 }).observe($('#steps'));
+
+  // Hero board: three days of readings flow into the AI chip; one result flows out to the display.
+  const ins = [70, 150, 230].map((y, i) => `M90 ${y}H140L180 ${120 + i * 30}H215`);
+  const out = 'M385 150H470';
+  let s = `<svg viewBox="0 0 640 300" aria-hidden="true">`;
+  [...ins, out].forEach(d => { s += `<path class="tr" d="${d}"/>`; });
+  [...ins, out].forEach((d, i) => { s += `<path class="cur" d="${d}" style="animation-delay:${-i * .3}s"/>`; });
+  [70, 150, 230].forEach((y, i) => { s += `<circle class="pad" cx="80" cy="${y}" r="10"/><text class="silk" x="8" y="${y + 4}">${['Mon', 'Tue', 'Wed'][i]}</text>`; });
+  s += `<rect class="chipbody" x="215" y="70" width="170" height="160" rx="10"/><text class="silk" x="300" y="96" text-anchor="middle">VoltSense AI</text>`;
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) s += `<rect class="cell" x="${233 + c * 23}" y="${110 + r * 23}" width="18" height="18" rx="3" style="--dl:${(Math.random() * 2.4).toFixed(2)}s"/>`;
+  ins.forEach((d, i) => { s += `<circle class="packet" r="4"><animateMotion dur="${2 + i * .3}s" begin="${i * .5}s" repeatCount="indefinite" path="${d}"/></circle>`; });
+  s += `<circle class="packet" r="4"><animateMotion dur="1.2s" begin=".4s" repeatCount="indefinite" path="${out}"/></circle></svg>`;
+  $('#board').insertAdjacentHTML('afterbegin', s);
+
+  let pct = '17.6';
+  const pwr = $('#pwr');
+  function power(on) {
+    $('#board').classList.toggle('on', on); pwr.classList.toggle('on', on); pwr.setAttribute('aria-pressed', on);
+    $('#pwrTxt').textContent = on ? 'Power on' : 'Power off';
+    seg($('#heroSeg'), on ? pct : '    ', { width: 4, boot: on });
+  }
+  pwr.addEventListener('click', () => power(!pwr.classList.contains('on')));
+  power(false); setTimeout(() => power(true), RM ? 0 : 800);
+
+  // Real numbers from the model card
+  seg($('#bigSeg'), '    ', { width: 4, boot: false });
+  fetch('/api/model-card').then(r => r.json()).then(c => {
+    const m = c.metrics || {}; if (m.improvement_vs_seasonal_naive_pct == null) return;
+    pct = N(m.improvement_vs_seasonal_naive_pct, 1);
+    if (pwr.classList.contains('on')) seg($('#heroSeg'), pct, { width: 4 });
+    $('#testWin').textContent = N(m.test_windows);
+    const rows = [['VoltSense AI', 'neural network', m.forecast_test_mae_kwh, true], ['Same as yesterday', 'simple guess', m.seasonal_naive_mae_kwh], ['Same as last hour', 'simple guess', m.persistence_mae_kwh]];
+    const max = Math.max(...rows.map(r => r[2]));
+    $('#bars').innerHTML = rows.map(([n, k, v, best]) => `<div class="bar-row ${best ? 'best' : ''}"><div class="name">${n}<small>${k}</small></div><div class="ledbar" data-n="${Math.round(v / max * 20)}">${'<i></i>'.repeat(20)}</div><b>${v.toFixed(2)}</b></div>`).join('');
+    const big = $('.bigstat');
+    const go = async () => {
+      seg($('#bigSeg'), pct, { width: 4 });
+      for (const row of $$('.bar-row')) { const cells = $$('i', row), n = +$('.ledbar', row).dataset.n; for (let i = 0; i < n; i++) { cells[i].classList.add('lit'); if (!RM) await sleep(30); } }
+    };
+    if (big.classList.contains('in')) go(); else big.addEventListener('shown', go, { once: true });
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>

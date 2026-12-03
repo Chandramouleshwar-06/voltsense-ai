@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);let TOKEN=sessionStorage.getItem('vs_adm
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,d=0)=>Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:d});
 function toast(m,e){const t=$('toast');t.textContent=m;t.className='toast show'+(e?' error':'');clearTimeout(window._t);window._t=setTimeout(()=>t.className='toast',3200)}
-async function api(path,opt={}){const r=await fetch('/api/admin'+path,{...opt,headers:{'X-Admin-Token':TOKEN,'Content-Type':'application/json',...(opt.headers||{})}});if(r.status===401){logout(true);throw new Error('Unauthorized')}if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.detail||'Request failed')}return r}
+async function api(path,opt={}){const r=await fetch('/api/admin'+path,{...opt,headers:{'X-Admin-Token':TOKEN,'Content-Type':'application/json',...(opt.headers||{})}});if(r.status===401){logout(true);throw new Error('Unauthorized')}if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(Array.isArray(d.detail)?d.detail.map(e=>e.msg).join('; '):(d.detail||'Request failed'))}return r}
 async function login(){TOKEN=$('tok').value.trim();try{await api('/login',{method:'POST'});sessionStorage.setItem('vs_admin',TOKEN);start()}catch(e){$('loginErr').textContent='Invalid token. Check the server console for it.'}}
 function logout(silent){sessionStorage.removeItem('vs_admin');TOKEN='';$('app').hidden=true;$('login').hidden=false;if(!silent)toast('Signed out')}
 $('loginBtn').onclick=login;$('tok').onkeydown=e=>{if(e.key==='Enter')login()};$('logout').onclick=()=>logout();

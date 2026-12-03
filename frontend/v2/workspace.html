@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0d0b">
+  <title>Workspace · VoltSense Pro</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151b17'/%3E%3Cpath d='M18.2 4.8 8 18h6.4l-1 9.2L24 13.6h-6.6z' fill='%23ffb36b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/v2/ui.css">
+</head>
+<body>
+<header class="top solid">
+  <div class="top-in">
+    <a class="logo" href="/v2"><span class="logo-chip"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z"/></svg></span>VOLTSENSE</a>
+    <div class="top-act" style="margin-left:auto"><span class="badge"><span class="led on"></span>PRO</span><span class="small" id="who"></span><button class="btn btn-line btn-sm" id="logout">Sign out</button></div>
+  </div>
+</header>
+
+<main class="wrap ws">
+  <div class="ws-head">
+    <div><span class="kicker" id="dataset">Your workspace</span><h1 id="hello">Welcome back</h1><p id="period">Play a round of Beat the AI, or analyse your own readings.</p></div>
+    <div class="acts">
+      <button class="btn btn-line" data-open="upload">Analyse my CSV</button>
+      <button class="btn btn-gold" data-open="game">Play "Beat the AI"<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
+    </div>
+  </div>
+
+  <section class="card blank" id="blank" hidden>
+    <div class="seg amber" id="noSig" style="--h:52px"></div>
+    <h2>Nothing analysed yet</h2>
+    <p>Start the demo: pick a real household month, guess tomorrow's usage, and see if you can beat the AI.</p>
+    <button class="btn btn-gold btn-xl" data-open="game">Play "Beat the AI"</button>
+  </section>
+
+  <div id="dash" hidden>
+    <div class="readouts">
+      <div class="card ro"><div class="label">Next 24 hours<span class="led on"></span></div><div class="seg green" id="r1"></div><div class="note">kWh forecast by the AI</div></div>
+      <div class="card ro"><div class="label">Busiest hour<span class="led amber on"></span></div><div class="seg amber" id="r2"></div><div class="note" id="r2n">expected peak</div></div>
+      <div class="card ro"><div class="label">Estimated cost<span class="led on"></span></div><div class="seg green" id="r3"></div><div class="note" id="r3n">₹ for the next 24 hours</div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div><h3>Usage and forecast</h3><p class="small">The last four days, then the AI's forecast for the next 24 hours.</p></div></div>
+      <div class="legend"><span><i class="sw"></i>Actual usage</span><span><i class="sw s2"></i>AI forecast</span></div>
+      <div class="chart h-usage" id="usage"></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><div><h3>Unusual days</h3><p class="small" id="anNote">Days the AI found hard to explain.</p></div></div>
+        <div class="legend"><span><i class="sw n"></i>Normal day</span><span><i class="sw crit"></i>Unusual</span><span><i class="sw thr"></i>Threshold</span></div>
+        <div class="chart h-anom" id="anom"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h3>History</h3><p class="small">Select one to load it.</p></div></div>
+        <div class="hist" id="hist"><div class="empty">No analyses yet</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="/assets/v2/core.js"></script>
+<script src="/assets/v2/workspace.js"></script>
+</body>
+</html>

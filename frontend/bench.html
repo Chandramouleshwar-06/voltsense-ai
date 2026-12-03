@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1a33">
+  <title>Beat the AI · VoltSense Pro</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1a33'/%3E%3Cpath d='M18.2 4.8 8 18h6.4l-1 9.2L24 13.6h-6.6z' fill='%233ec6ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/blueprint.css">
+</head>
+<body>
+<div class="game">
+  <header class="game-top">
+    <span class="logo-chip"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z"/></svg></span>
+    <strong style="font:700 20px var(--display);letter-spacing:.08em;text-transform:uppercase" id="title">Beat the AI</strong>
+    <span class="grow"></span>
+    <div class="score" id="score"><span>You</span><div class="seg amber" id="sYou"></div><span>AI</span><div class="seg green" id="sAi"></div></div>
+    <button class="btn btn-line btn-sm" id="toWs">Workspace</button>
+    <button class="btn btn-line btn-sm" id="close" hidden>Close</button>
+  </header>
+  <nav class="dots" id="dots" aria-label="Progress">
+    <span data-s="pick"><i>1</i>Pick a home</span><b></b><span data-s="guess"><i>2</i>Your guess</span><b></b><span data-s="run"><i>3</i>AI's turn</span><b></b><span data-s="reveal"><i>4</i>Reveal</span>
+  </nav>
+  <div class="stage"><div class="screen" id="screen"></div></div>
+</div>
+<canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
+<script src="/assets/core.js"></script>
+<script src="/assets/bench.js"></script>
+</body>
+</html>

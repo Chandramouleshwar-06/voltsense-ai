@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0d0b">
+  <title>Workspace · VoltSense Pro</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151b17'/%3E%3Cpath d='M18.2 4.8 8 18h6.4l-1 9.2L24 13.6h-6.6z' fill='%23ffb36b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/v1/circuit.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <a class="logo" href="/v1" aria-label="VoltSense home"><span class="logo-chip"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z"/></svg></span><span>VOLTSENSE<small>PRO WORKSPACE</small></span></a>
+    <nav aria-label="Workspace">
+      <a href="#overview" class="active"><span class="silk">M1</span>Readouts</a>
+      <a href="#forecast"><span class="silk">U2</span>Forecast</a>
+      <a href="#screen"><span class="silk">U3</span>Unusual days</a>
+      <a href="#patterns"><span class="silk">P1</span>Patterns</a>
+      <a href="#library"><span class="silk">J3</span>Datasets</a>
+      <a href="#history"><span class="silk">H1</span>History</a>
+    </nav>
+    <div class="acct">
+      <span class="plan-badge"><span class="led green on"></span>PRO · ACTIVE</span>
+      <span class="fine" id="who">Signed in</span>
+      <button class="btn btn-line btn-sm" id="logout">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="app-head" id="overview">
+      <div><div class="silk" id="dataset">No dataset loaded</div><h1 id="hello">Workspace</h1><p id="period">Open the analysis bench to run your first dataset.</p></div>
+      <div class="app-actions">
+        <a class="btn btn-line" href="/v1/demo" id="benchTab" target="_blank" rel="opener">Bench in new tab</a>
+        <button class="btn btn-gold" id="openBench">Open analysis bench<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
+      </div>
+    </div>
+
+    <section class="pcb blank" id="blank" hidden>
+      <span class="holes"><i></i><i></i><i></i><i></i></span>
+      <div class="seg amber" id="noSig" style="--h:46px"></div>
+      <h2>No signal yet</h2>
+      <p>Pick a real held-out dataset below, or open the bench and upload your own CSV. Results appear here the moment the run finishes.</p>
+      <button class="btn btn-gold" data-bench>Open analysis bench</button>
+    </section>
+
+    <div id="dash" hidden>
+      <div class="modules">
+        <div class="pcb module"><div class="top-row"><span class="silk">M1 · total</span><span class="led green on"></span></div><div class="seg copper" id="m1"></div><span class="unit silk">kWh in period</span></div>
+        <div class="pcb module"><div class="top-row"><span class="silk">M2 · average</span><span class="led green on"></span></div><div class="seg copper" id="m2"></div><span class="unit silk">kWh per hour</span></div>
+        <div class="pcb module"><div class="top-row"><span class="silk">M3 · peak</span><span class="led amber on"></span></div><div class="seg amber" id="m3"></div><span class="unit silk">kWh in one hour</span></div>
+        <div class="pcb module"><div class="top-row"><span class="silk">M4 · next 24 h</span><span class="led green on blink"></span></div><div class="seg green" id="m4"></div><span class="unit silk">kWh forecast</span></div>
+        <div class="pcb module"><div class="top-row"><span class="silk">M5 · est. cost</span><span class="led green on"></span></div><div class="seg green" id="m5"></div><span class="unit silk" id="m5u">₹ for next 24 h</span></div>
+      </div>
+
+      <div class="panelgrid" id="forecast">
+        <div class="pcb panel"><span class="holes"><i></i><i></i><i></i><i></i></span>
+          <div class="panel-h"><div><span class="silk">U2 · scope</span><h3>Usage and forecast</h3></div>
+            <div class="segsw" role="tablist" aria-label="Range"><button data-r="48">48H</button><button data-r="96" class="on">4D</button><button data-r="168">7D</button></div></div>
+          <div class="legend"><span><i class="sw"></i>Actual usage</span><span><i class="sw s2"></i>LSTM forecast</span></div>
+          <div class="scope" style="height:auto"><div class="chart usage" id="usage"></div></div>
+        </div>
+        <div class="pcb panel"><span class="holes"><i></i><i></i><i></i><i></i></span>
+          <div class="panel-h"><div><span class="silk">D1 · LED array</span><h3>Next 24 hours</h3><p id="fcNote">—</p></div></div>
+          <div class="chart cols" id="cols"></div>
+          <div class="legend" style="margin-top:12px"><span><i class="sw s2" style="background:var(--s2)"></i>Forecast kWh</span><span><i class="sw hi"></i>Peak hour</span></div>
+        </div>
+      </div>
+
+      <div class="pcb panel" id="screen" style="margin-bottom:18px"><span class="holes"><i></i><i></i><i></i><i></i></span>
+        <div class="panel-h"><div><span class="silk">U3 · autoencoder screen</span><h3>Unusual days</h3><p>Each bar is one full day. Days the autoencoder cannot rebuild well cross the dashed threshold.</p></div><div class="pills" id="apills"></div></div>
+        <div class="legend"><span><i class="sw n"></i>Within learned pattern</span><span><i class="sw crit"></i>Review candidate</span><span><i class="sw thr"></i>Threshold</span></div>
+        <div class="chart anom" id="anom"></div>
+        <div class="alist" id="alist"></div>
+        <p class="fine" style="margin-top:12px">A candidate is a signal to look closer, not proof of a fault, theft or unsafe condition.</p>
+      </div>
+
+      <div class="grid3" id="patterns">
+        <div class="pcb panel"><span class="silk">P1 · daily rhythm</span><h3 style="font-size:20px;margin:4px 0 4px;text-transform:uppercase">A typical day</h3><p class="fine" id="rhythm"></p>
+          <div class="legend" style="margin-top:10px"><span><i class="sw"></i>Average kWh</span></div><div class="chart mini" id="profile"></div></div>
+        <div class="pcb panel"><span class="silk">P2 · week</span><h3 style="font-size:20px;margin:4px 0 4px;text-transform:uppercase">Day by day</h3><p class="fine" id="daily"></p>
+          <div class="legend" style="margin-top:10px"><span><i class="sw"></i>kWh per day</span><span><i class="sw g"></i>Busiest</span></div><div class="chart mini" id="days"></div></div>
+        <div class="pcb panel"><span class="silk">P3 · peaks</span><h3 style="font-size:20px;margin:4px 0 12px;text-transform:uppercase">Top 5 peak hours</h3><div class="peaks" id="peaks"></div><ul class="tips" id="tips"></ul></div>
+      </div>
+      <div class="pcb panel" style="margin-bottom:18px"><span class="silk">P4 · heatmap</span><h3 style="font-size:20px;margin:4px 0 14px;text-transform:uppercase">When the energy goes</h3><div id="heat"></div><p class="fine" style="margin-top:10px">Average kWh by weekday and hour; brighter copper means more energy.</p></div>
+    </div>
+
+    <section style="margin:28px 0 18px" id="library">
+      <div class="panel-h"><div><span class="silk">J3 · dataset library</span><h3>Real meter datasets</h3><p>Held-out months of the UCI household data: the model never trained on them. Run any of them on the bench.</p></div></div>
+      <div class="dsets" id="dsets"></div>
+    </section>
+
+    <section class="pcb panel" id="history"><span class="holes"><i></i><i></i><i></i><i></i></span>
+      <div class="panel-h"><div><span class="silk">H1 · history</span><h3>Recent analyses</h3><p>Select a row to load it into the workspace.</p></div></div>
+      <div class="hist" id="hist"><div class="empty">No analyses yet</div></div>
+    </section>
+  </main>
+</div>
+<script src="/assets/v1/core.js"></script>
+<script src="/assets/v1/workspace.js"></script>
+</body>
+</html>

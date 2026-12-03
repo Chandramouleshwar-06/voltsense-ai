@@ -1,6 +1,6 @@
 :root{--bg:#fbfbfd;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--faint:#86868b;--line:#e8e8ed;--blue:#0071e3;--blue-h:#0077ed;--green:#30a46c;--amber:#d98200;--r:22px;--shadow:0 2px 12px rgba(0,0,0,.04),0 12px 40px rgba(0,0,0,.05)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Helvetica Neue',sans-serif;font-size:17px;line-height:1.47;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.47;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin-top:0}
 /* nav */
 .sidebar{position:fixed;top:0;left:0;right:0;height:52px;z-index:20;display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 max(22px,calc((100vw - 1100px)/2));background:rgba(251,251,253,.72);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid rgba(0,0,0,.08)}
@@ -83,7 +83,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#0071e3,#8e5cf7 55%,#ff
 .file-selected{font-size:14px;color:var(--green);margin-top:8px;font-weight:500}
 /* history/settings/tech */
 .history-panel,.settings-panel,.technical-panel{margin:16px 0}
-.text-btn{background:none;border:0;color:var(--blue);font:inherit;font-size:15px;cursor:pointer}.text-btn:hover{text-decoration:underline}
+.text-btn{background:none;border:0;text-decoration:none;color:var(--blue);font:inherit;font-size:15px;cursor:pointer}.text-btn:hover{text-decoration:underline}
 .history-row{display:grid;grid-template-columns:1.5fr .7fr 1fr .7fr;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted);align-items:center}.history-row:last-child{border:0}.history-row strong{color:var(--text);font-weight:600}
 .history-head{font-size:12px!important;letter-spacing:.07em;color:var(--faint)!important;font-weight:600}
 .empty-inline{padding:26px 0;text-align:center;color:var(--faint);font-size:15px}

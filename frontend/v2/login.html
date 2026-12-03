@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0d0b">
+  <title>Sign in · VoltSense Pro</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151b17'/%3E%3Cpath d='M18.2 4.8 8 18h6.4l-1 9.2L24 13.6h-6.6z' fill='%23ffb36b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/v2/ui.css">
+</head>
+<body>
+<header class="top solid">
+  <div class="top-in">
+    <a class="logo" href="/v2"><span class="logo-chip"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z"/></svg></span>VOLTSENSE</a>
+    <div class="top-act" style="margin-left:auto"><a class="btn btn-line btn-sm" href="/v2">← Back</a></div>
+  </div>
+</header>
+<main class="login">
+  <form class="card" id="form" novalidate>
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="kicker" style="margin:0">VoltSense Pro</span><span class="led amber on blink" id="led"></span></div>
+    <h1 style="margin-top:14px">Sign in</h1>
+    <p class="muted">Pro members get the workspace and the "Beat the AI" demo.</p>
+    <label for="email">Email</label><input class="inp" id="email" type="email" autocomplete="username" placeholder="you@company.com">
+    <label for="password">Password</label><input class="inp" id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn btn-gold btn-xl" id="go" type="submit" style="margin-top:14px">Sign in<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="demo-box" id="demo" hidden><span>Demo account<br><b id="dEmail"></b></span><button class="btn btn-line btn-sm" type="button" id="fill">Use demo account</button></div>
+  </form>
+</main>
+<script src="/assets/v2/core.js"></script>
+<script>
+(() => {
+  const { $, sleep, RM } = VS;
+  const form = $('#form'), err = $('#err');
+  const next = (() => { const n = new URLSearchParams(location.search).get('next') || '/v2/app'; return /^\/v2\/(app|demo)(\?|$)/.test(n) ? n : '/v2/app'; })();
+  let creds = null;
+  fetch('/api/auth/demo-account').then(r => r.ok ? r.json() : null).then(c => {
+    if (!c) return; creds = c; $('#dEmail').textContent = c.email; $('#demo').hidden = false;
+  });
+  $('#fill').addEventListener('click', () => { if (!creds) return; $('#email').value = creds.email; $('#password').value = creds.password; form.requestSubmit(); });
+  $('#email').focus();
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); err.textContent = '';
+    const email = $('#email').value.trim(), password = $('#password').value;
+    if (!email || !password) { err.textContent = 'Enter your email and password.'; return; }
+    form.classList.remove('denied', 'granted'); $('#go').classList.add('busy');
+    try {
+      const [r] = await Promise.all([fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) }), sleep(RM ? 0 : 500)]);
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.detail || 'Sign-in failed.');
+      form.classList.add('granted'); $('#led').className = 'led on';
+      await sleep(RM ? 0 : 600); location.href = next;
+    } catch (ex) {
+      void form.offsetWidth; form.classList.add('denied'); $('#led').className = 'led red on';
+      err.textContent = ex.message; $('#go').classList.remove('busy');
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0d0b">
+  <title>Analysis bench · VoltSense Pro</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151b17'/%3E%3Cpath d='M18.2 4.8 8 18h6.4l-1 9.2L24 13.6h-6.6z' fill='%23ffb36b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/v1/circuit.css">
+</head>
+<body>
+<header class="bench-top">
+  <span class="logo-chip"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z"/></svg></span>
+  <div><div class="silk">VOLTSENSE PRO · TB1</div><strong style="font:700 18px var(--display);letter-spacing:.08em">ANALYSIS BENCH</strong></div>
+  <span class="grow1"></span>
+  <span class="pill" id="statusPill"><span class="led amber on" id="statusLed"></span><span id="statusTxt">Idle</span></span>
+  <button class="btn btn-line btn-sm" id="toWorkspace">Workspace</button>
+  <button class="btn btn-line btn-sm" id="closeBtn" hidden>Close</button>
+</header>
+
+<main class="bench">
+  <div class="rig">
+    <section class="pcb"><span class="holes"><i></i><i></i><i></i><i></i></span>
+      <div class="panel-h"><div><span class="silk">J1 · input</span><h3>Load readings</h3><p>Drop a CSV, or pick one of the real held-out datasets.</p></div></div>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a CSV file">
+        <input type="file" id="file" accept=".csv,text/csv" hidden>
+        <span class="jack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <strong>Plug in a CSV</strong><span>drop it here or <u>browse</u> · up to 10 MB</span>
+        <span class="fine"><code>timestamp, consumption_kwh</code> or UCI <code>Global_active_power</code></span>
+      </div>
+      <div class="picked" id="picked" hidden><span class="led green on"></span><span id="pickedName"></span><button id="unpick" aria-label="Remove file">✕</button></div>
+      <div class="choices" id="choices"></div>
+      <div class="field"><label for="rate">Tariff</label><div class="in"><span>₹</span><input id="rate" type="number" min="0.01" max="100" step="0.01" value="6.00"><span>/ kWh</span></div></div>
+      <div class="run-row"><button class="btn btn-gold bigrun" id="run" disabled>Run analysis<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </section>
+
+    <section class="pcb pipe" id="pipe"><span class="holes"><i></i><i></i><i></i><i></i></span>
+      <div class="panel-h"><div><span class="silk">U1–U3 · signal path</span><h3>Pipeline</h3><p>Each stage runs on the server against the saved model checkpoints.</p></div><div class="seg amber" id="stateSeg" style="--h:26px"></div></div>
+      <div id="stages"></div>
+      <div class="status-line"><span id="stageTxt">Waiting for input</span><span id="latency"></span></div>
+      <div class="meta" id="meta"><span class="silk">TP0 · input probe</span><p id="metaTxt">No input connected. Drop a CSV or choose a dataset on the left.</p><div class="pills" id="metaPills"></div></div>
+    </section>
+  </div>
+
+  <div class="results" id="results" hidden>
+    <div class="modules" style="grid-template-columns:repeat(4,1fr);margin:0">
+      <div class="pcb module"><div class="top-row"><span class="silk">R1 · next 24 h</span><span class="led green on"></span></div><div class="seg green" id="r1"></div><span class="unit silk">kWh forecast</span></div>
+      <div class="pcb module"><div class="top-row"><span class="silk">R2 · peak hour</span><span class="led amber on"></span></div><div class="seg amber" id="r2"></div><span class="unit silk" id="r2u">hour of day</span></div>
+      <div class="pcb module"><div class="top-row"><span class="silk">R3 · est. cost</span><span class="led green on"></span></div><div class="seg green" id="r3"></div><span class="unit silk">₹ for next 24 h</span></div>
+      <div class="pcb module"><div class="top-row"><span class="silk">R4 · flagged days</span><span class="led on" id="r4led"></span></div><div class="seg" id="r4"></div><span class="unit silk" id="r4u">of days screened</span></div>
+    </div>
+    <div class="panelgrid" style="margin:0">
+      <div class="pcb panel"><div class="panel-h"><div><span class="silk">U2 · scope</span><h3>Usage and forecast</h3></div></div>
+        <div class="legend"><span><i class="sw"></i>Actual usage</span><span><i class="sw s2"></i>LSTM forecast</span></div>
+        <div class="scope" style="height:auto"><div class="chart usage" id="usage"></div></div></div>
+      <div class="pcb panel"><div class="panel-h"><div><span class="silk">U3 · screen</span><h3>Unusual days</h3></div><div class="pills" id="apills"></div></div>
+        <div class="chart anom" id="anom" style="height:230px"></div>
+        <div class="legend" style="margin-top:10px"><span><i class="sw n"></i>Normal</span><span><i class="sw crit"></i>Review</span><span><i class="sw thr"></i>Threshold</span></div></div>
+    </div>
+    <div class="pcb panel" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+      <div><span class="silk">TP1 · output</span><p style="margin-top:4px" id="summary"></p></div>
+      <div class="app-actions"><button class="btn btn-line" id="again">Run another</button><button class="btn btn-gold" id="open">View in workspace<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </div>
+</main>
+<script src="/assets/v1/core.js"></script>
+<script src="/assets/v1/bench.js"></script>
+</body>
+</html>

@@ -1,29 +1,203 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbfbfd"><title>VoltSense AI — Energy Intelligence</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><script>document.documentElement.dataset.theme=localStorage.getItem("voltsense_theme")||"dark"</script><link rel="stylesheet" href="/assets/style.css"></head>
-<body><div class="shell"><aside class="sidebar"><a class="brand" href="#overview"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span>volt<span class="brand-light">sense</span><small>ENERGY INTELLIGENCE</small></span></a><div class="workspace"><span class="workspace-dot"></span><span>Personal workspace</span><span class="chevron">⌄</span></div><div class="nav-label">WORKSPACE</div><nav><a class="nav-item active" href="#overview"><span>◫</span> Overview</a><a class="nav-item" href="#analytics"><span>⌁</span> Analytics</a><a class="nav-item" href="#forecast"><span>↗</span> Forecasts</a><a class="nav-item" href="#anomalies"><span>◎</span> Anomaly monitor</a><a class="nav-item" href="#history"><span>◷</span> History</a></nav><div class="nav-label tools-label">TOOLS</div><nav><a class="nav-item" href="#upload"><span>⇧</span> Import readings</a><a class="nav-item" href="#settings"><span>⚙</span> Settings</a><a class="nav-item" href="#how"><span>▤</span> How it works</a><a class="nav-item" href="#technical"><span>ⓘ</span> Model details</a></nav><div class="sidebar-bottom"><div class="plan-card"><div class="plan-icon">✦</div><strong>Energy, made clearer.</strong><p>Turn your meter data into decisions that matter.</p><a href="#about">Explore the platform <span>↗</span></a></div><div class="profile"><div class="avatar">VS</div><div><strong>Demo workspace</strong><small>Local environment</small></div><span class="more">···</span></div></div></aside>
-<main class="main"><header class="topbar"><div class="crumb">Workspace <span>/</span> <b>Overview</b></div><div class="top-actions"><span class="system-status"><i></i> Systems operational</span><button class="icon-btn" id="helpBtn" title="About">?</button><div class="avatar top-avatar">VS</div></div></header>
-<section class="page" id="overview"><div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR ENERGY, UNDERSTOOD</div><h1>Good energy starts<br>with <em>good insight.</em></h1><p class="subhead">See what you're using, understand what's changing, and get ahead of what's next.</p></div><div class="hero-cta"><button class="primary-btn" id="heroDemo">Try it with real data <span>→</span></button><a class="ghost-link" href="#upload">Upload your own CSV</a></div><div class="demo-note" id="demoNote"></div><div class="date-chip"><span>◷</span><span id="today">YOUR WORKSPACE</span></div></div>
-<figure class="hero-shot"><img src="/assets/img/hero_bolt.jpg" alt="Glowing glass lightning bolt" loading="eager"><figcaption><span>VOLTSENSE AI</span> Every kilowatt, visible.</figcaption></figure><div class="banner"><div class="banner-orb">✳</div><div><strong>Make every kilowatt count.</strong><p>Upload your electricity readings to unlock a clearer picture of your energy habits.</p></div><button class="banner-btn" onclick="document.getElementById('upload').scrollIntoView({behavior:'smooth'})">Analyze readings <span>→</span></button></div>
-<div class="section-head"><div><span class="section-kicker">AT A GLANCE</span><h2>Energy overview</h2></div><span class="muted tiny" id="periodLabel">Awaiting your data</span></div>
-<div class="metrics-grid"><article class="metric-card"><div class="metric-top"><span>Total consumption</span><span class="metric-icon blue">ϟ</span></div><div class="metric-value" id="totalUsage">— <small>kWh</small></div><div class="metric-foot"><span class="neutral-pill">From uploaded readings</span></div></article><article class="metric-card"><div class="metric-top"><span>Average hourly use</span><span class="metric-icon violet">⌁</span></div><div class="metric-value" id="avgUsage">— <small>kWh</small></div><div class="metric-foot"><span class="muted">Across analyzed period</span></div></article><article class="metric-card"><div class="metric-top"><span>Peak usage</span><span class="metric-icon amber">⌃</span></div><div class="metric-value" id="peakUsage">— <small>kWh</small></div><div class="metric-foot"><span class="muted">Highest hourly reading</span></div></article><article class="metric-card"><div class="metric-top"><span>Forecast · next 24h</span><span class="metric-icon green">↗</span></div><div class="metric-value" id="forecastUsage">— <small>kWh</small></div><div class="metric-foot"><span class="muted">LSTM model estimate</span></div></article></div>
-<div class="content-grid"><article class="panel chart-panel" id="analytics"><div class="panel-head"><div><span class="section-kicker">CONSUMPTION PATTERN</span><h3>Your energy, over time</h3><p>Hourly electricity consumption from your latest upload.</p></div><div class="legend"><i></i> Actual usage</div></div><div class="chart-wrap"><canvas id="usageChart"></canvas><div class="chart-empty" id="chartEmpty"><div class="empty-icon">⌁</div><strong>Your energy story starts here</strong><span>Upload a CSV to see your consumption trend.</span></div></div><div class="chart-axis"><span>EARLIER</span><span>TIME →</span><span>MOST RECENT</span></div></article>
-<article class="panel forecast-panel" id="forecast"><div class="panel-head"><div><span class="section-kicker">LOOKING AHEAD</span><h3>24-hour forecast</h3></div><span class="model-tag">LSTM · 24H</span></div><div class="forecast-total" id="forecastTotal">— <small>kWh predicted</small></div><p class="muted small">Predicted electricity consumption for the next 24 hours.</p><div class="mini-bars" id="forecastBars"><div class="mini-empty">Forecast appears after analysis</div></div><div class="forecast-foot"><span><i></i> Model prediction</span><span id="latency">—</span></div></article></div>
-<div class="content-grid lower-grid"><article class="panel" id="anomalies"><div class="panel-head"><div><span class="section-kicker">PATTERN MONITOR</span><h3>Unusual usage signals</h3><p>Autoencoder reconstruction-error screening.</p></div><span class="live-tag"><i></i> MONITORING</span></div><div id="anomalyList" class="anomaly-list"><div class="empty-inline">No readings analyzed yet. Upload a CSV to screen usage patterns.</div></div><div class="disclaimer">Anomaly candidates are signals for review, not proof of an electrical fault.</div></article>
-<article class="panel bill-panel"><div class="panel-head"><div><span class="section-kicker">COST VISIBILITY</span><h3>Indicative bill estimate</h3></div><span class="metric-icon green">₹</span></div><div class="bill-amount" id="billAmount">₹ —</div><p class="muted small">Based on forecasted consumption at an illustrative flat rate.</p><div class="bill-detail"><span>Forecasted units</span><strong id="billUnits">— kWh</strong></div><div class="bill-detail"><span>Energy charge</span><strong id="billEnergy">₹ —</strong></div><div class="bill-detail"><span>Fixed charge</span><strong>₹ 0.00</strong></div><div class="bill-note">Indicative only. Configure your actual utility tariff before relying on this estimate.</div></article></div>
-<section class="landing" id="how"><div class="section-head"><div><span class="section-kicker">HOW IT WORKS</span><h2>From meter data to decisions<br>in three steps.</h2></div></div>
-<div class="steps"><div class="step"><b>1</b><h4>Bring your readings</h4><p>Drop in a CSV of hourly or minute-level electricity readings. We clean and validate it for you.</p></div><div class="step"><b>2</b><h4>We forecast and screen</h4><p>An LSTM predicts the next 24 hours while an autoencoder flags unusual days.</p></div><div class="step"><b>3</b><h4>You decide</h4><p>See your forecast, an indicative bill and which days deserve a closer look.</p></div></div>
-<div class="feat-grid"><div class="feat"><span>⏱</span><h4>24-hour forecast</h4><p>Hour-by-hour predicted consumption for tomorrow.</p></div><div class="feat"><span>◎</span><h4>Unusual-day alerts</h4><p>Reconstruction-error screening highlights days that break your normal pattern.</p></div><div class="feat"><span>₹</span><h4>Bill estimate</h4><p>Set your own rate and see an indicative cost for the forecast.</p></div><div class="feat"><span>✓</span><h4>Honest by design</h4><p>Training data, accuracy and limits are shown openly, not hidden.</p></div></div>
-<div class="stat-band"><div><b id="stAcc">—</b><span>lower error than a same-as-yesterday guess</span></div><div><b id="stRows">—</b><span>real hourly readings used for training</span></div><div><b id="stWin">—</b><span>unseen windows used for testing</span></div><div><b>CC BY 4.0</b><span>UCI household dataset</span></div></div></section>
-<section class="showcase" id="showcase"><div class="section-head"><div><span class="section-kicker">THE BIGGER PICTURE</span><h2>Smarter energy,<br>everywhere.</h2></div></div><div class="shots"><figure class="shot big"><img src="/assets/img/smart_meter.jpg" alt="Smart electricity meter" loading="lazy"><figcaption><b>Meter-level insight</b><span>Hourly readings become clear patterns.</span></figcaption></figure><figure class="shot"><img src="/assets/img/solar_wind.jpg" alt="Solar and wind energy" loading="lazy"><figcaption><b>Cleaner choices</b><span>Plan around renewable supply.</span></figcaption></figure><figure class="shot"><img src="/assets/img/smart_home.jpg" alt="Smart home at night" loading="lazy"><figcaption><b>Comfort, optimised</b><span>Forecast tomorrow, save today.</span></figcaption></figure></div></section>
-<section class="panel upload-panel" id="upload"><div class="upload-copy"><span class="section-kicker">GET STARTED</span><h3>Bring your energy data in.</h3><p>Upload a CSV of timestamped electricity readings. We'll take it from there — cleaning, forecasting and surfacing the patterns that matter.</p><div class="format-note"><span>✓</span> CSV · Up to 10 MB · Minimum 72 hourly readings</div><a class="sample-link" href="/api/sample">↓ Download sample CSV template</a></div><div class="dropzone" id="dropzone"><input type="file" id="fileInput" accept=".csv,text/csv" hidden><div class="upload-symbol">⇧</div><strong>Drop your CSV file here</strong><span>or <button class="browse-btn" id="browseBtn">browse files</button></span><small>Supported: timestamp + consumption_kwh<br>Also accepts UCI Global_active_power (kW)</small><button class="primary-btn" id="analyzeBtn" disabled>Analyze readings <span>→</span></button><button class="secondary-btn" id="demoBtn">✦ Run sample demo</button><div class="file-selected" id="fileSelected"></div></div></section>
-<section class="panel history-panel" id="history"><div class="panel-head"><div><span class="section-kicker">YOUR ACTIVITY</span><h3>Recent analyses</h3><p>Your latest uploaded datasets.</p></div><button class="text-btn" id="clearHistory">Clear history</button></div><div id="historyList" class="history-list"><div class="empty-inline">Your analysis history will appear here.</div></div></section>
-<section class="panel settings-panel" id="settings"><div class="panel-head"><div><span class="section-kicker">PREFERENCES</span><h3>Tariff assumptions</h3><p>Set an illustrative flat energy rate for your forecast estimate.</p></div></div><div class="setting-row"><label for="rateInput">Electricity rate (₹ / kWh)</label><input id="rateInput" type="number" min="0.01" max="100" step="0.01" value="6.00"><span class="muted tiny">Applied to the next analysis. Actual utility tariffs may use slabs, taxes and fixed charges.</span></div></section>
-<section class="panel technical-panel" id="technical"><div class="panel-head"><div><span class="section-kicker">MODEL TRANSPARENCY</span><h3>What's powering VoltSense</h3><p>Saved model checkpoints are loaded by the backend at startup.</p></div></div><div class="technical-grid"><div><strong>Forecast engine</strong><span>Two-layer PyTorch LSTM · 48-hour lookback · 24-hour output</span></div><div><strong>Pattern monitor</strong><span>Dense autoencoder · 24-hour windows · validation threshold</span></div><div><strong>Training provenance</strong><span id="trainingSource">Loading model card…</span></div><div><strong>Measured accuracy</strong><span id="accuracyText">Loading…</span></div></div></section>
-<section class="landing" id="faq"><div class="section-head"><div><span class="section-kicker">QUESTIONS</span><h2>Good to know.</h2></div></div><div class="faq">
-<details><summary>What data does the model learn from?</summary><p>Real minute-level readings from one household in Sceaux, France (UCI dataset, 2006 to 2010), converted to hourly energy.</p></details>
-<details><summary>How accurate is the forecast?</summary><p id="faqAcc">Loading…</p></details>
-<details><summary>Will it work for my home?</summary><p>It may, but it was trained on a single French household, so accuracy on other homes is not established. Upload your own data and judge the result against your actual usage.</p></details>
-<details><summary>Is my data stored?</summary><p>Uploaded files are processed and a summary plus the forecast are kept in a local database so you can see your history. You can clear it any time from the History section.</p></details>
-<details><summary>Is the bill exact?</summary><p>No. It uses a flat rate you choose and ignores slabs, taxes and fixed charges. Treat it as a rough guide.</p></details></div></section>
-<footer id="about"><div class="footer-brand">ϟ VOLTSENSE AI</div><span>Energy intelligence, with transparency built in.</span><span id="modelStatus">Checking model status…</span><span class="legal"><a href="#" data-legal="privacy">Privacy</a> · <a href="#" data-legal="terms">Terms</a></span></footer>
-</section></main></div><div class="toast" id="toast"></div><div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="modalClose">×</button><span class="section-kicker">ABOUT VOLTSENSE</span><h2>Insight, not guesswork.</h2><p>VoltSense AI is a deep learning-powered energy analytics platform. A trained LSTM forecasts future consumption, while an autoencoder screens usage windows for unusual patterns.</p><p class="modal-note">The bundled model is trained on real data from a single household (UCI dataset), so accuracy on other homes may differ. Forecasts and bill estimates are indicative only; do not use them for safety decisions or actual billing.</p><button class="primary-btn" id="modalOk">Got it</button></div></div><script src="/assets/app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1a33">
+  <meta name="description" content="VoltSense AI wires your electricity meter data into a neural network: 24-hour forecasts, unusual-day detection and bill estimates.">
+  <title>VoltSense AI — Plug in your meter. Read tomorrow.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1a33'/%3E%3Cpath d='M18.2 4.8 8 18h6.4l-1 9.2L24 13.6h-6.6z' fill='%233ec6ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/blueprint.css">
+  <noscript><style>[data-power]{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#path">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="logo" href="#hero" aria-label="VoltSense home"><span class="logo-chip"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z"/></svg></span><span>VOLTSENSE<small>ENERGY INTELLIGENCE</small></span></a>
+    <nav class="top-nav" id="topNav" aria-label="Primary">
+      <a href="#path">How it works</a><a href="#bench">Results</a><a href="#parts">Product</a><a href="#plans">Pricing</a><a href="#datasheet">Datasheet</a>
+    </nav>
+    <div class="top-act">
+      <a class="btn btn-line btn-sm" href="/login">Sign in</a>
+      <a class="btn btn-gold btn-sm" href="/login?next=/app">Get Pro</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- The bus: page-wide power rail. Scrolling sends current down it; each via powers a section. -->
+<nav class="bus" id="bus" aria-label="Sections">
+  <span class="bus-line"></span><span class="bus-fill" id="busFill"></span>
+  <a href="#hero"><i></i>Start</a>
+  <a href="#path"><i></i>How it works</a>
+  <a href="#bench"><i></i>Results</a>
+  <a href="#parts"><i></i>Product</a>
+  <a href="#plans"><i></i>Pricing</a>
+  <a href="#datasheet"><i></i>Datasheet</a>
+</nav>
+
+<main class="page">
+  <!-- J1 · HERO -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="silk"><b>AI energy forecasting</b> · trained on real meter data</div>
+        <h1>Plug in your meter. <em>Read tomorrow.</em></h1>
+        <p class="lede">VoltSense routes raw electricity readings through a neural network that forecasts your next <b>24 hours</b>, flags <b>unusual days</b> and prices them in rupees. It is trained and tested on <b id="heroHours">34,190</b> real hours of household data.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold btn-lg" href="/login?next=/app">Try the demo<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-line btn-lg" href="#path">Trace the signal</a>
+        </div>
+        <button class="pwr" id="pwrBtn" aria-pressed="false" title="Toggle board power"><span class="toggle"></span><span class="silk" id="pwrLabel">SW1 · power off</span></button>
+      </div>
+      <div class="board" id="board" aria-label="Animated circuit: meter readings flow into the VoltSense forecasting chip">
+        <div class="outs">
+          <div class="out" style="top:28.6%"><span class="silk">% less error than "same as yesterday"</span><div class="seg green" id="o1"></div></div>
+          <div class="out" style="top:50%"><span class="silk">average error, kWh per hour</span><div class="seg amber" id="o2"></div></div>
+          <div class="out" style="top:71.4%"><span class="silk">days tested</span><div class="seg" id="o3"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">CURRENT FLOWS ↓</div>
+  </section>
+
+  <!-- U1 · SIGNAL PATH -->
+  <section class="sec" id="path" data-power>
+    <div class="wrap">
+      <div class="sec-head"><div class="des">01</div><h2>How it works</h2>
+        <p>Every analysis takes the same route through the board, using the saved PyTorch checkpoints. Watch a packet of readings make the trip.</p></div>
+      <div class="pcb schem"><span class="holes"><i></i><i></i><i></i><i></i></span><div id="schem"></div></div>
+      <div class="steps">
+        <div class="step"><span class="silk">Step 1</span><h4>Ingest</h4><p>CSV of hourly kWh, or minute-level kW straight from a meter export. Up to 10 MB.</p></div>
+        <div class="step"><span class="silk">Step 2</span><h4>Resample</h4><p>Integrated to hourly energy. Short gaps filled, long gaps reported, never hidden.</p></div>
+        <div class="step"><span class="silk">Step 3</span><h4>Forecast</h4><p>Two recurrent layers read the last 48 hours and predict the next 24.</p></div>
+        <div class="step"><span class="silk">Step 4</span><h4>Screen</h4><p>An autoencoder rebuilds each day; days it can't rebuild well are flagged.</p></div>
+        <div class="step"><span class="silk">Step 5</span><h4>Explain</h4><p>Forecast, unusual days and a bill estimate, in plain language.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- U2 · BENCH TEST -->
+  <section class="sec" id="bench" data-power>
+    <div class="wrap">
+      <div class="sec-head"><div class="des">02</div><h2>Bench-tested, not claimed</h2>
+        <p>Trained on one real household with a strict chronological split: the model is graded only on months it never saw.</p></div>
+      <div class="grid2">
+        <div class="pcb"><span class="holes"><i></i><i></i><i></i><i></i></span>
+          <div class="panel-h"><div><span class="silk">Forecast error</span><h3>Lower is better</h3><p>Mean absolute error on <span id="benchWin">5,118</span> unseen 24-hour windows, kWh per hour.</p></div></div>
+          <div id="meters"></div>
+          <p class="fine" id="benchNote"></p>
+        </div>
+        <div class="pcb"><span class="holes"><i></i><i></i><i></i><i></i></span>
+          <div class="panel-h"><div><span class="silk">Training</span><h3>How the LSTM learned</h3><p>Loss per epoch. Training stops when validation loss stops improving.</p></div></div>
+          <div class="legend"><span><i class="sw"></i>Training loss</span><span><i class="sw s2"></i>Validation loss</span></div>
+          <div class="scope"><div class="chart" id="loss"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- U3 · PRODUCT -->
+  <section class="sec" id="parts" data-power>
+    <div class="wrap">
+      <div class="sec-head"><div class="des">03</div><h2>What's on the board</h2>
+        <p>Four components, one workspace. Pro members get all of them on their own data.</p></div>
+      <div class="parts" id="partsGrid">
+        <article class="chip part" data-power style="--d:0s"><span class="notch"></span>
+          <div class="part-top"><span class="part-ico"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-9M15 6h5v5"/></svg></span></div>
+          <h3>24-hour forecast</h3><p>Hour-by-hour consumption for tomorrow, compared with your own typical day so surprises stand out.</p>
+          <div class="chip-foot"><span class="silk">LSTM · 48→24</span><span class="led green on"></span></div></article>
+        <article class="chip part" data-power style="--d:.1s"><span class="notch"></span>
+          <div class="part-top"><span class="part-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/></svg></span></div>
+          <h3>Unusual-day screen</h3><p>Every full day is scored. Days whose shape breaks your usual routine rise above the threshold.</p>
+          <div class="chip-foot"><span class="silk">AE · 24h window</span><span class="led amber on blink"></span></div></article>
+        <article class="chip part" data-power style="--d:.2s"><span class="notch"></span>
+          <div class="part-top"><span class="part-ico"><svg viewBox="0 0 24 24"><path d="M7 5h10M7 10h10M13 19 7 10h3a4 4 0 0 0 0-5"/></svg></span></div>
+          <h3>Bill estimate</h3><p>Set your rate and see what tomorrow costs, and what a 10% cut in evening use would save each month.</p>
+          <div class="chip-foot"><span class="silk">₹ · flat rate</span><span class="led green on"></span></div></article>
+        <article class="chip part" data-power style="--d:.3s"><span class="notch"></span>
+          <div class="part-top"><span class="part-ico"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/></svg></span></div>
+          <h3>Open datasheet</h3><p>Training data, accuracy, limits and thresholds are published. No black box, no inflated claims.</p>
+          <div class="chip-foot"><span class="silk">CC BY 4.0 data</span><span class="led blue on"></span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- J2 · PLANS -->
+  <section class="sec" id="plans" data-power>
+    <div class="wrap">
+      <div class="sec-head"><div class="des">04</div><h2>Pick your power level</h2>
+        <p>Visitors can read everything about the product. Pro members plug in their own meter data.</p></div>
+      <div class="plans">
+        <article class="pcb plan free"><span class="holes"><i></i><i></i><i></i><i></i></span>
+          <div class="head"><h3>Visitor</h3><span class="silk">Unpowered</span></div>
+          <div class="price"><b>₹0</b><span>forever</span></div>
+          <ul>
+            <li><span class="led"></span>This site and the full model datasheet</li>
+            <li><span class="led"></span>Published benchmark and training trace</li>
+            <li><span class="led"></span>Free sample CSV to inspect</li>
+            <li><span class="led"></span><s>Upload your own readings</s></li>
+            <li><span class="led"></span><s>Forecasts, screening and history</s></li>
+          </ul>
+          <a class="btn btn-line" href="/api/sample">Download the sample CSV</a>
+        </article>
+        <article class="pcb plan pro"><span class="ring"></span><span class="holes"><i></i><i></i><i></i><i></i></span>
+          <div class="head"><h3>Pro</h3><span class="tagline"><span class="led green on"></span>Live</span></div>
+          <div class="price"><b>₹499</b><span>per month · per meter</span></div>
+          <ul>
+            <li><span class="led green on"></span>Analysis workspace with your own CSV uploads</li>
+            <li><span class="led green on"></span>24-hour LSTM forecasts and peak-hour alerts</li>
+            <li><span class="led green on"></span>Daily unusual-usage screen with explanations</li>
+            <li><span class="led green on"></span>Usage patterns, heatmaps and bill estimates</li>
+            <li><span class="led green on"></span>Real dataset library and analysis history</li>
+            <li><span class="led green on"></span>"Beat the AI" demo game</li>
+          </ul>
+          <a class="btn btn-gold" href="/login?next=/app">Try the Pro demo<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="fine">Demonstration pricing. Billing is not connected yet.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DS · DATASHEET -->
+  <section class="sec" id="datasheet" data-power>
+    <div class="wrap">
+      <div class="sec-head"><div class="des">05</div><h2>Datasheet</h2>
+        <p>Characteristics of the model, measured, with the conditions that apply.</p></div>
+      <div class="pcb" style="padding:0;overflow:hidden">
+        <table class="ds"><thead><tr><th>Parameter</th><th>Value</th><th>Conditions / notes</th></tr></thead><tbody id="dsBody">
+          <tr><td>Training data</td><td>UCI #235</td><td>One household, Sceaux, France, Dec 2006 – Nov 2010. CC BY 4.0.</td></tr>
+        </tbody></table>
+      </div>
+      <div class="notes">
+        <details><summary><span class="silk">Q1</span>Will it work for my home?</summary><div class="body"><p>It may. The model learned one French household, so accuracy on other homes is not established. Upload your own readings and compare the forecast with what actually happens.</p></div></details>
+        <details><summary><span class="silk">Q2</span>What counts as an unusual day?</summary><div class="body"><p>A full day whose 24-hour shape the autoencoder cannot rebuild well: its error is above the 99th percentile of validation days. It is a prompt to look closer, not proof of a fault, theft or unsafe condition.</p></div></details>
+        <details><summary><span class="silk">Q3</span>Is the bill exact?</summary><div class="body"><p>No. It applies one flat rate you choose and ignores slabs, taxes and fixed charges. Treat it as a guide.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-in">
+        <div><a class="logo" href="#hero"><span class="logo-chip"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z"/></svg></span><span>VOLTSENSE<small>ENERGY INTELLIGENCE</small></span></a>
+          <p>Neural forecasting for electricity meters, with the datasheet published.</p></div>
+        <div><h5>Product</h5><a href="#path">How it works</a><a href="#bench">Results</a><a href="#plans">Pricing</a><a href="#datasheet">Datasheet</a></div>
+        <div><h5>Access</h5><a href="/login">Sign in</a><a href="/app">Workspace</a><a href="/docs">API reference</a><a href="/admin">Admin console</a></div>
+      </div>
+      <div class="title-block">
+        <div><small>Drawing</small><b>VoltSense AI · Energy forecaster</b></div>
+        <div><small>Revision</small><b>3.0</b></div>
+        <div><small>Status</small><b id="status">Checking…</b></div>
+        <div><small>Earlier designs</small><b><a href="/v1">v1</a> · <a href="/v2">v2</a></b></div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="/assets/core.js"></script>
+<script src="/assets/landing.js"></script>
+</body>
+</html>
