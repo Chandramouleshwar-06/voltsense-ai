@@ -8,16 +8,16 @@ def build(hourly: pd.Series, pred, future_index, rate: float):
     s = hourly.astype(float)
     total = float(s.sum()); mean = float(s.mean())
     prof = s.groupby(s.index.hour).mean().reindex(range(24)).fillna(0.0)
-    wk = s.groupby(s.index.dayofweek).mean().reindex(range(7)).fillna(0.0)
+    wk = s.groupby(s.index.day_of_week).mean().reindex(range(7)).fillna(0.0)
     cnt = s.resample('D').count(); daily = s.resample('D').sum()[cnt >= 20]
-    heat = s.groupby([s.index.dayofweek, s.index.hour]).mean().unstack().reindex(index=range(7), columns=range(24)).fillna(0.0)
+    heat = s.groupby([s.index.day_of_week, s.index.hour]).mean().unstack().reindex(index=range(7), columns=range(24)).fillna(0.0)
     # top peaks: best hour of each day, then the 5 highest days
     idx = s.groupby(s.index.normalize()).idxmax()
     day_peaks = pd.Series({d: s[t] for d, t in idx.items()})
     top = [{'timestamp': idx[d].isoformat(), 'kwh': _r(v, 3)} for d, v in day_peaks.nlargest(5).items()]
     peak_ts = s.idxmax()
-    weekend = float(s[s.index.dayofweek >= 5].mean()) if (s.index.dayofweek >= 5).any() else None
-    weekday = float(s[s.index.dayofweek < 5].mean()) if (s.index.dayofweek < 5).any() else None
+    weekend = float(s[s.index.day_of_week >= 5].mean()) if (s.index.day_of_week >= 5).any() else None
+    weekday = float(s[s.index.day_of_week < 5].mean()) if (s.index.day_of_week < 5).any() else None
     trend = None
     if len(daily) >= 14:
         a, b = float(daily.iloc[-7:].mean()), float(daily.iloc[-14:-7].mean())

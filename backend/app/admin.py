@@ -2,13 +2,23 @@
 Set ADMIN_TOKEN in the environment; if unset, a random token is generated and printed at startup."""
 import os, secrets, json, time, io, csv
 from pathlib import Path
-from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from fastapi import APIRouter, Depends, Header, HTTPException, Query
+from pydantic import BaseModel, Field
 from fastapi.responses import StreamingResponse
 
 router = APIRouter(prefix='/api/admin', tags=['admin'])
 STARTED = time.time()
 ADMIN_TOKEN = os.environ.get('ADMIN_TOKEN') or secrets.token_urlsafe(18)
 GENERATED = not os.environ.get('ADMIN_TOKEN')
+PLACEHOLDER_TOKEN = 'change-me-to-a-long-random-string'  # value shipped in .env.example
+
+def check_token_config(app_env: str):
+    """Outside development, refuse to start with a missing, placeholder or short admin token."""
+    weak = GENERATED or ADMIN_TOKEN == PLACEHOLDER_TOKEN or len(ADMIN_TOKEN) < 16
+    if weak and app_env != 'development':
+        raise RuntimeError('Set ADMIN_TOKEN to a random string of at least 16 characters when APP_ENV is not development.')
+    if ADMIN_TOKEN == PLACEHOLDER_TOKEN:
+        print('[VoltSense] WARNING: ADMIN_TOKEN is still the .env.example placeholder. Change it.')
 
 def require_admin(x_admin_token: str = Header(default='')):
     if not secrets.compare_digest(x_admin_token.encode(), ADMIN_TOKEN.encode()):
@@ -49,10 +59,12 @@ def overview():
             'per_day': [dict(r) for r in reversed(per_day)], 'recent': [dict(r) for r in recent]}
 
 @router.get('/uploads', dependencies=[Depends(require_admin)])
-def uploads(q: str = '', limit: int = 100):
+def uploads(q: str = '', limit: int = Query(default=100, ge=1, le=500)):
     m = _m()
+    # Escape LIKE wildcards so a search for "_" or "%" matches literally.
+    pattern = '%' + q.replace('!', '!!').replace('%', '!%').replace('_', '!_') + '%'
     with m.db() as c:
-        rows = c.execute('SELECT id,name,rows,created_at,summary FROM uploads WHERE name LIKE ? ORDER BY id DESC LIMIT ?', (f'%{q}%', min(limit, 500))).fetchall()
+        rows = c.execute("SELECT id,name,rows,created_at,summary FROM uploads WHERE name LIKE ? ESCAPE '!' ORDER BY id DESC LIMIT ?", (pattern, limit)).fetchall()
     out = []
     for r in rows:
         d = dict(r); d['summary'] = json.loads(d['summary'] or '{}'); out.append(d)
@@ -88,7 +100,7 @@ def export_forecast(uid: int):
 
 @router.get('/export/uploads.csv', dependencies=[Depends(require_admin)])
 def export_all():
-    rows = uploads(limit=500)
+    rows = uploads(q='', limit=500)
     buf = io.StringIO(); w = csv.writer(buf); w.writerow(['id', 'name', 'rows', 'created_at', 'total_kwh', 'peak_kwh', 'mean_kwh'])
     for r in rows:
         s = r['summary']; w.writerow([r['id'], r['name'], r['rows'], r['created_at'], s.get('total_kwh'), s.get('peak_hourly_kwh'), s.get('mean_hourly_kwh')])
@@ -114,16 +126,17 @@ def reload_models():
 @router.get('/settings', dependencies=[Depends(require_admin)])
 def settings(): return get_settings()
 
+class SettingsIn(BaseModel):
+    default_rate: float = Field(gt=0, le=100, description='Default flat rate in INR per kWh')
+
 @router.put('/settings', dependencies=[Depends(require_admin)])
-async def put_settings(request: Request):
-    body = await request.json(); rate = float(body.get('default_rate', 0))
-    if not (0 < rate <= 100): raise HTTPException(400, 'default_rate must be between 0 and 100.')
+def put_settings(body: SettingsIn):
     m = _m()
-    with m.db() as c: c.execute("INSERT INTO settings(key,value) VALUES('default_rate',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (str(rate),))
+    with m.db() as c: c.execute("INSERT INTO settings(key,value) VALUES('default_rate',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (str(body.default_rate),))
     return get_settings()
 
 @router.delete('/data', dependencies=[Depends(require_admin)])
-def wipe(): 
+def wipe():
     m = _m()
     with m.db() as c: c.execute('DELETE FROM predictions'); c.execute('DELETE FROM uploads')
     return {'cleared': True}
