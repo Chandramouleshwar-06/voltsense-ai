@@ -41,7 +41,20 @@ Run the server on your network so phones and other laptops on the same Wi-Fi can
 python scripts/serve_lan.py          # prints the link, e.g. http://192.168.1.20:8000/
 ```
 
-On Windows, allow Python through the firewall for private networks when asked. For a link that works from anywhere, deploy the Docker image (below) to a host such as Hugging Face Spaces, Render or Railway.
+On Windows, allow Python through the firewall for private networks when asked. Campus and other "public" Wi-Fi usually blocks this, so use a tunnel instead.
+
+**A link that works from any device or network** (while your computer runs the server), using Cloudflare's free quick tunnel:
+
+```bash
+# 1. once: winget install Cloudflare.cloudflared      (macOS: brew install cloudflared)
+# 2. start the app in production mode (closed CORS, your own admin token in a git-ignored .env)
+set -a; . ./.env; set +a
+uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+# 3. in a second terminal: prints https://<random-words>.trycloudflare.com
+cloudflared tunnel --url http://127.0.0.1:8000
+```
+
+Anyone with the link can open the site and sign in with the demo account. The link changes every time the tunnel restarts. For a permanent link, deploy the Docker image (below) to a host such as Hugging Face Spaces, Render or Railway.
 
 ### Docker
 
