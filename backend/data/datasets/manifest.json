@@ -1,0 +1,54 @@
+[
+  {
+    "id": "summer-2010",
+    "name": "Early summer 2010",
+    "file": "summer-2010-hourly.csv",
+    "format": "hourly kWh",
+    "start": "2010-06-01 00:00:00",
+    "end": "2010-07-06 23:00:00",
+    "hours": 864,
+    "total_kwh": 819.2,
+    "description": "Five weeks of a French household in June: long daylight, no heating and a clean evening peak. Every day fits the learned pattern, a good baseline run.",
+    "source": "UCI Individual Household Electric Power Consumption (Hebrail & Berard), CC BY 4.0, https://archive.ics.uci.edu/dataset/235",
+    "held_out": "Inside the model's chronological test period (starts 16 Apr 2010); never used for training or model selection."
+  },
+  {
+    "id": "holiday-2010",
+    "name": "August holidays 2010",
+    "file": "holiday-2010-hourly.csv",
+    "format": "hourly kWh",
+    "start": "2010-07-20 00:00:00",
+    "end": "2010-08-31 23:00:00",
+    "hours": 916,
+    "total_kwh": 546.3,
+    "description": "Six weeks spanning the August break. Usage falls to about 9 kWh on the quietest days, yet no day is flagged: low but regular usage is easy to rebuild, so it is not \"unusual\".",
+    "source": "UCI Individual Household Electric Power Consumption (Hebrail & Berard), CC BY 4.0, https://archive.ics.uci.edu/dataset/235",
+    "held_out": "Inside the model's chronological test period (starts 16 Apr 2010); never used for training or model selection."
+  },
+  {
+    "id": "autumn-2010",
+    "name": "Autumn into winter 2010",
+    "file": "autumn-2010-hourly.csv",
+    "format": "hourly kWh",
+    "start": "2010-10-16 00:00:00",
+    "end": "2010-11-26 21:00:00",
+    "hours": 1006,
+    "total_kwh": 1173.1,
+    "description": "The final six weeks of the dataset. Shorter days and heating push usage up week by week, and one day (4 Nov 2010) crosses the unusual-day threshold.",
+    "source": "UCI Individual Household Electric Power Consumption (Hebrail & Berard), CC BY 4.0, https://archive.ics.uci.edu/dataset/235",
+    "held_out": "Inside the model's chronological test period (starts 16 Apr 2010); never used for training or model selection."
+  },
+  {
+    "id": "raw-nov-2010",
+    "name": "Raw meter export (minute readings)",
+    "file": "raw-meter-nov-2010-minute.csv",
+    "format": "minute kW (UCI Global_active_power)",
+    "start": "2010-11-05 00:00:00",
+    "end": "2010-11-26 21:02:00",
+    "hours": 526,
+    "total_kwh": 636.3,
+    "description": "Three weeks exactly as the meter logged them: one kW reading per minute. VoltSense integrates them into hourly energy.",
+    "source": "UCI Individual Household Electric Power Consumption (Hebrail & Berard), CC BY 4.0, https://archive.ics.uci.edu/dataset/235",
+    "held_out": "Inside the model's chronological test period (starts 16 Apr 2010); never used for training or model selection."
+  }
+]
