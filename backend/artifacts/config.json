@@ -1,0 +1,13 @@
+{
+  "lookback": 48,
+  "horizon": 24,
+  "input_size": 4,
+  "hidden_size": 48,
+  "mean": 1.0856425762176514,
+  "std": 0.928942084312439,
+  "anomaly_window": 24,
+  "anomaly_threshold": 1.8325655460357666,
+  "training_source": "UCI Individual Household Electric Power Consumption (one household in Sceaux, France, Dec 2006 - Nov 2010), CC BY 4.0, https://archive.ics.uci.edu/dataset/235",
+  "training_rows": 34190,
+  "synthetic_fixture": false
+}

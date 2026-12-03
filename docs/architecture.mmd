@@ -1,0 +1,11 @@
+flowchart LR
+  U[Household / Facility User] --> FE[VoltSense Dashboard<br/>CSV upload + charts]
+  FE --> API[FastAPI REST API]
+  API --> VAL[CSV validation<br/>timestamp + units]
+  VAL --> PRE[Preprocessing<br/>resample hourly + features]
+  PRE --> LSTM[Saved PyTorch LSTM<br/>24-hour forecast]
+  PRE --> AE[Saved PyTorch Autoencoder<br/>anomaly candidates]
+  LSTM --> RES[Result processing<br/>bill estimate + insights]
+  AE --> RES
+  RES --> DB[(SQLite / PostgreSQL-ready<br/>uploads + prediction history)]
+  RES --> FE

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VoltSense Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.dataset.theme=localStorage.getItem("voltsense_theme")||"dark"</script>
+<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/admin.css"></head>
+<body class="admin">
+<div id="login" class="login"><div class="panel login-card"><div class="brand-mark big"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></div><h2>Admin console</h2><p class="muted">Enter your admin token to manage VoltSense.</p><input id="tok" type="password" placeholder="Admin token" autocomplete="off"><button class="primary-btn" id="loginBtn">Sign in <span>→</span></button><div class="err" id="loginErr"></div></div></div>
+
+<div id="app" hidden>
+<header class="sidebar"><a class="brand" href="#overview"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M18.2 2.8 7 18h7l-1 11.2L25 13h-7.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><span>volt<span class="brand-light">sense</span> <span class="admin-tag">ADMIN</span></span></a>
+<nav><a class="nav-item" data-tab="overview">Overview</a><a class="nav-item" data-tab="uploads">Datasets</a><a class="nav-item" data-tab="models">Models</a><a class="nav-item" data-tab="settings">Settings</a></nav>
+<a class="nav-item" href="/" style="margin-left:6px">View site ↗</a><button class="theme-toggle" id="themeBtn"></button><button class="nav-item out" id="logout">Sign out</button></header>
+<main class="page admin-page">
+<section id="tab-overview" class="tab"><div class="section-head"><div><span class="section-kicker">CONTROL CENTER</span><h2>Overview</h2></div><span class="muted tiny" id="uptime"></span></div>
+<div class="metrics-grid" id="kpis"></div>
+<div class="content-grid"><article class="panel"><div class="panel-head"><div><span class="section-kicker">ACTIVITY</span><h3>Uploads, last 14 days</h3></div></div><div class="bars" id="dayBars"></div></article>
+<article class="panel"><div class="panel-head"><div><span class="section-kicker">LATEST</span><h3>Recent datasets</h3></div></div><div id="recent"></div></article></div></section>
+
+<section id="tab-uploads" class="tab" hidden><div class="section-head"><div><span class="section-kicker">DATA</span><h2>Datasets</h2></div><div class="row-actions"><input id="search" placeholder="Search by name…"><button class="secondary-btn" id="exportAll">Export CSV ↓</button></div></div>
+<article class="panel"><div id="uploadTable"></div></article></section>
+
+<section id="tab-models" class="tab" hidden><div class="section-head"><div><span class="section-kicker">AI</span><h2>Models</h2></div><button class="primary-btn" id="reload">Reload models <span>↻</span></button></div>
+<div class="content-grid"><article class="panel"><div class="panel-head"><div><span class="section-kicker">STATUS</span><h3>Configuration</h3></div><span class="live-tag" id="modelState"></span></div><div id="cfg" class="kv"></div></article>
+<article class="panel"><div class="panel-head"><div><span class="section-kicker">FILES</span><h3>Artifacts</h3></div></div><div id="files"></div></article></div>
+<article class="panel" style="margin-top:16px"><div class="panel-head"><div><span class="section-kicker">EVALUATION</span><h3>Training metrics</h3></div></div><pre id="metrics" class="code"></pre></article></section>
+
+<section id="tab-settings" class="tab" hidden><div class="section-head"><div><span class="section-kicker">PREFERENCES</span><h2>Settings</h2></div></div>
+<article class="panel"><div class="panel-head"><div><h3>Default tariff</h3><p>Used as the starting electricity rate on the public site.</p></div></div><div class="setting-row"><label>Rate (₹ / kWh)</label><input id="rate" type="number" step="0.01" min="0.01" max="100"><button class="primary-btn" id="saveRate" style="margin:0">Save</button></div></article>
+<article class="panel danger" style="margin-top:16px"><div class="panel-head"><div><h3>Danger zone</h3><p>Permanently delete every dataset and stored prediction.</p></div><button class="danger-btn" id="wipe">Delete all data</button></div></article></section>
+</main>
+
+<div class="modal-backdrop" id="drawer"><div class="modal wide"><button class="modal-close" id="dClose">×</button><div id="dBody"></div></div></div>
+</div><div class="toast" id="toast"></div><script src="/assets/admin.js"></script></body></html>

@@ -1,0 +1,87 @@
+{
+  "source": "UCI Individual Household Electric Power Consumption (one household in Sceaux, France, Dec 2006 - Nov 2010), CC BY 4.0, https://archive.ics.uci.edu/dataset/235",
+  "rows": 34190,
+  "windows": 34119,
+  "split": {
+    "train": 23883,
+    "validation": 5118,
+    "test": 5118
+  },
+  "forecast_test_mae_kwh": 0.421781986951828,
+  "forecast_test_rmse_kwh": 0.5889074206352234,
+  "persistence_mae_kwh": 0.6830864548683167,
+  "persistence_rmse_kwh": 0.9347679615020752,
+  "seasonal_naive_mae_kwh": 0.5120302438735962,
+  "seasonal_naive_rmse_kwh": 0.7598276734352112,
+  "improvement_vs_seasonal_naive_pct": 17.63,
+  "anomaly_threshold_mse": 1.8325655460357666,
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.8338958802707692,
+      "val_loss": 0.6551462411880493
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6033066604386039,
+      "val_loss": 0.5232909917831421
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5667686781143759,
+      "val_loss": 0.5240970849990845
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5484763221307234,
+      "val_loss": 0.5049076676368713
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5326460557666054,
+      "val_loss": 0.48381951451301575
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5217812034216794,
+      "val_loss": 0.48805224895477295
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5114599944435977,
+      "val_loss": 0.4820619821548462
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.5031521431902514,
+      "val_loss": 0.4893488585948944
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.4969880960204385,
+      "val_loss": 0.4830658435821533
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.48943001454207985,
+      "val_loss": 0.4763868451118469
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.48251932867389313,
+      "val_loss": 0.4820663034915924
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.47301208949025303,
+      "val_loss": 0.49719083309173584
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.4618492252367703,
+      "val_loss": 0.499061644077301
+    }
+  ],
+  "device": "cpu",
+  "note": "Trained and evaluated on real UCI household data with a chronological 70/15/15 split (no shuffling across time). Results come from a single household; accuracy on other homes, especially outside France, is not established. Normalisation statistics are fitted on the training segment only."
+}
