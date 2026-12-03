@@ -1,0 +1,11 @@
+.git
+.venv
+venv
+**/__pycache__
+.pytest_cache
+.env
+docs
+tests
+scripts
+backend/data/voltsense.db
+*.md

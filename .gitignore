@@ -4,3 +4,5 @@ __pycache__/
 *.py[cod]
 backend/data/voltsense.db
 .env
+backend/data/*.db
+backend/artifacts/synthetic_development_readings.csv
